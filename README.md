@@ -158,4 +158,4 @@ Open the URL shown in the terminal (typically `http://localhost:5173`) to use th
 
 ## Author
 
-Built by [**Codewithpabitra**](https://github.com/Codewithpabitra)
+Built by **Group 22 - [ Arundhuti Jana, Arnabi Mandal, Shreyashi Ghosh, Navneet Kumar Singh ]**

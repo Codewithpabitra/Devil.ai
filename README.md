@@ -88,7 +88,7 @@ devil-ai/
 
 ## Running It Locally
 
-The project isn't deployed yet, so all three services need to run on your machine, in this order: **ML service → Server → Client**.
+The project is now live, you can run all three services need to run on your machine locally, in this order: **ML service → Server → Client**.
 
 ### Prerequisites
 

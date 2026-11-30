@@ -8,7 +8,9 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-in%20development-orange" alt="status" />
   <img src="https://img.shields.io/badge/stack-MERN%20%2B%20Python-8B5CF6" alt="stack" />
-  <img src="https://img.shields.io/badge/deployment-local%20only-E4123A" alt="deployment" />
+  <a href="https://devil-ai-d0s3.onrender.com" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/deployment-live-E4123A" alt="deployment" />
+  </a>
 </p>
 
 ---

@@ -23,7 +23,7 @@ exports.uploadMedia = async (req, res) => {
       headers: formData.getHeaders(),
     });
 
-    const { result, confidence } = mlResponse.data;
+    const { result, confidence, heatmap } = mlResponse.data;
 
     const analysis = await Analysis.create({
       user: req.user._id,
@@ -32,6 +32,7 @@ exports.uploadMedia = async (req, res) => {
       result,
       confidence,
       fileHash,
+      heatmap,
     });
 
     res.status(201).json(analysis);

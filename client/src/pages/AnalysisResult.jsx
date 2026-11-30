@@ -70,6 +70,23 @@ const AnalysisResult = () => {
           </p>
         </div>
 
+        {analysis.heatmap && (
+          <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 mb-4">
+            <h2 className="text-white font-semibold mb-2">
+              AI Explanation (XAI)
+            </h2>
+            <p className="text-slate-400 text-xs mb-3">
+              Highlighted regions show what the model focused on for this
+              prediction.
+            </p>
+            <img
+              src={`data:image/png;base64,${analysis.heatmap}`}
+              alt="Attention heatmap"
+              className="rounded-lg border border-slate-800 w-full max-w-sm"
+            />
+          </div>
+        )}
+
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
           <h2 className="text-white font-semibold mb-3">Details</h2>
           <div className="text-sm text-slate-300 space-y-2">
@@ -83,10 +100,7 @@ const AnalysisResult = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-slate-500">SHA-256 Hash</span>
-              <span
-                className="truncate max-w-50"
-                title={analysis.fileHash}
-              >
+              <span className="truncate max-w-50" title={analysis.fileHash}>
                 {analysis.fileHash}
               </span>
             </div>

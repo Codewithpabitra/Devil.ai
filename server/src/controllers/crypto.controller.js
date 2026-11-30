@@ -55,7 +55,7 @@ exports.decryptFile = async (req, res) => {
     res.send(decrypted);
   } catch (error) {
     res
-      .status(400)
+      .status(500)
       .json({ message: "Decryption failed — wrong key or corrupted file" });
   }
 };

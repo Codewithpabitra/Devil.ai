@@ -26,10 +26,18 @@ const Decrypt = () => {
         responseType: "blob",
       });
 
+      // Name the result correctly: noise PNG -> original image type, .enc -> original name
+      const ext = res.headers["x-detected-ext"];
+      const isNoisePng = /\.png$/i.test(file.name);
+      const downloadName =
+        isNoisePng && ext
+          ? `${file.name.replace(/(-encrypted)?\.png$/i, "")}-decrypted.${ext}`
+          : file.name.replace(/\.enc$/, "");
+
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", file.name.replace(/\.enc$/, ""));
+      link.setAttribute("download", downloadName);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -43,10 +51,11 @@ const Decrypt = () => {
   return (
     <div className="flex min-h-screen bg-slate-950">
       <Navbar />
-      <div className="flex-1 p-8 max-w-xl">
+      <div className="flex-1 p-4 pt-16 md:p-8 max-w-xl">
         <h1 className="text-2xl font-bold text-white mb-1">Decrypt File</h1>
         <p className="text-slate-400 mb-6">
-          Upload an encrypted file and enter the secret key to unlock it
+          Upload an encrypted image (the noise PNG) or an .enc file, then enter
+          the secret key to unlock it
         </p>
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">

@@ -12,7 +12,7 @@ const app = express();
 
 connectDB();
 
-app.use(cors({ exposedHeaders: ["X-Original-Name", "X-Original-Mime", "X-File-Sha256"] }));
+app.use(cors({ exposedHeaders: ["X-Original-Name", "X-Original-Mime", "X-File-Sha256", "X-Detected-Ext"] }));
 app.use(express.json());
 
 // test API

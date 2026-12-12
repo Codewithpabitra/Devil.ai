@@ -9,8 +9,11 @@ const Encrypt = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [preview, setPreview] = useState(null);
 
   const handleEncrypt = async () => {
+    setPreview(null);
+
     if (!file || !secretKey) {
       setError("Select a file and enter a secret key");
       return;
@@ -29,15 +32,18 @@ const Encrypt = () => {
         responseType: "blob",
       });
 
+      const isImage = res.data.type === "image/png";
+      const baseName = file.name.replace(/\.[^.]+$/, "");
       const url = window.URL.createObjectURL(new Blob([res.data]));
       const link = document.createElement("a");
       link.href = url;
-      link.setAttribute("download", `${file.name}.enc`);
+      link.setAttribute("download", isImage ? `${baseName}-encrypted.png` : `${file.name}.enc`);
       document.body.appendChild(link);
       link.click();
       link.remove();
       setSaved(true);
-      
+      if (isImage) setPreview(url);
+
     } catch (err) {
       setError("Encryption failed");
     } finally {
@@ -85,6 +91,10 @@ const Encrypt = () => {
               Encrypted and saved to your{" "}
               <Link to="/vault" className="underline">Vault</Link>.
             </p>
+          )}
+
+          {preview && (
+            <img src={preview} alt="Encrypted preview" className="rounded-lg border border-slate-800 mb-4 max-h-64 w-full object-cover" />
           )}
 
           <button

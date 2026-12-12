@@ -104,7 +104,7 @@ const Landing = () => {
                 (isAuthenticated ? (
                   <Link
                     to="/dashboard"
-                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center gap-2"
+                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300 flex justify-center items-center gap-1"
                   >
                     Dashboard
                     <ArrowRight size={16} />
@@ -162,7 +162,7 @@ const Landing = () => {
                   <Link
                     to="/dashboard"
                     onClick={closeMenu}
-                    className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] flex items-center justify-center gap-2"
+                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300 flex justify-center items-center gap-1"
                   >
                     Dashboard
                     <ArrowRight size={16} />

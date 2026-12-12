@@ -8,8 +8,14 @@ import {
   Menu,
   X,
   ArrowRight,
+  ChevronRight,
+  ArrowBigDown,
+  ArrowDown,
+  Play,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+
+import logo from "../../public/favicon.png"
 
 const verdicts = [
   { text: "ANALYZING FRAME 04/12...", color: "text-slate-400" },
@@ -49,7 +55,7 @@ const Landing = () => {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#08070C] text-[#F5F3FA] font-[Inter] overflow-x-hidden">
+    <div className="min-h-screen text-zinc-800 font-[Inter] overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -71,159 +77,173 @@ const Landing = () => {
         .pulse-dot { animation: softPulse 2s ease-in-out infinite; }
       `}</style>
 
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 backdrop-blur-md bg-[#08070C]/80 border-b border-[#241D35]">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="font-display text-xl font-bold tracking-tight">
-            Devil<span className="text-[#E4123A]">.</span>
-            <span className="text-[#8B5CF6]">ai</span>
-          </span>
+      <div className="bg-linear-to-b from-[#02050d] via-[#143e9c] to-[#ffff]">
+        {/* NAV */}
+        <nav className="sticky top-0 z-50 backdrop-blur-md  border-b border-gray-800">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div className="text-neutral-100 text-lg flex justify-center items-center gap-2">
+              <img src={logo} className=" w-6 h-6 sm:w-7 sm:h-7 rounded-lg" />
+              Devil.ai
+            </div>
 
-          <div className="hidden md:flex items-center gap-8 text-sm text-slate-300">
-            <a href="#features" className="hover:text-white transition">
-              Features
-            </a>
-            <a href="#how-it-works" className="hover:text-white transition">
-              How it works
-            </a>
-            <a href="#security" className="hover:text-white transition">
-              Security
-            </a>
+            <div className="hidden md:flex items-center gap-8 text-sm text-slate-300">
+              <a href="#features" className="hover:text-white transition">
+                Features
+              </a>
+              <a href="#how-it-works" className="hover:text-white transition">
+                How it works
+              </a>
+              <a href="#security" className="hover:text-white transition">
+                Security
+              </a>
+            </div>
+
+            {/* DESKTOP AUTH BUTTONS */}
+            <div className="hidden md:flex items-center gap-3">
+              {!loading &&
+                (isAuthenticated ? (
+                  <Link
+                    to="/dashboard"
+                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center gap-2"
+                  >
+                    Dashboard
+                    <ArrowRight size={16} />
+                  </Link>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      className="text-sm text-white transition"
+                    >
+                      Log in
+                    </Link>
+
+                    <Link
+                      to="/register"
+                      className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300"
+                    >
+                      Start for free
+                    </Link>
+                  </>
+                ))}
+            </div>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              className="md:hidden text-slate-300"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+            >
+              {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
 
-          {/* DESKTOP AUTH BUTTONS */}
-          <div className="hidden md:flex items-center gap-3">
-            {!loading &&
-              (isAuthenticated ? (
-                <Link
-                  to="/dashboard"
-                  className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center gap-2"
-                >
-                  Dashboard
-                  <ArrowRight size={16} />
-                </Link>
-              ) : (
-                <>
+          {/* MOBILE MENU */}
+          {menuOpen && (
+            <div className="md:hidden px-6 pb-4 flex flex-col gap-3 border-t border-[#241D35] pt-4">
+              <a
+                href="#features"
+                onClick={closeMenu}
+                className="text-sm text-slate-300 hover:text-white transition"
+              >
+                Features
+              </a>
+
+              <a
+                href="#how-it-works"
+                onClick={closeMenu}
+                className="text-sm text-slate-300 hover:text-white transition"
+              >
+                How it works
+              </a>
+
+              {!loading &&
+                (isAuthenticated ? (
                   <Link
-                    to="/login"
-                    className="text-sm text-slate-300 hover:text-white transition"
-                  >
-                    Log in
-                  </Link>
-
-                  <Link
-                    to="/register"
-                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
-                  >
-                    Get Started
-                  </Link>
-                </>
-              ))}
-          </div>
-
-          {/* MOBILE MENU BUTTON */}
-          <button
-            className="md:hidden text-slate-300"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-          >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
-
-        {/* MOBILE MENU */}
-        {menuOpen && (
-          <div className="md:hidden px-6 pb-4 flex flex-col gap-3 border-t border-[#241D35] pt-4">
-            <a
-              href="#features"
-              onClick={closeMenu}
-              className="text-sm text-slate-300 hover:text-white transition"
-            >
-              Features
-            </a>
-
-            <a
-              href="#how-it-works"
-              onClick={closeMenu}
-              className="text-sm text-slate-300 hover:text-white transition"
-            >
-              How it works
-            </a>
-
-            {!loading &&
-              (isAuthenticated ? (
-                <Link
-                  to="/dashboard"
-                  onClick={closeMenu}
-                  className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] flex items-center justify-center gap-2"
-                >
-                  Dashboard
-                  <ArrowRight size={16} />
-                </Link>
-              ) : (
-                <>
-                  <Link
-                    to="/login"
+                    to="/dashboard"
                     onClick={closeMenu}
-                    className="text-sm text-slate-300 hover:text-white transition"
+                    className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] flex items-center justify-center gap-2"
                   >
-                    Log in
+                    Dashboard
+                    <ArrowRight size={16} />
                   </Link>
+                ) : (
+                  <>
+                    <Link
+                      to="/login"
+                      onClick={closeMenu}
+                      className="text-sm text-slate-300 hover:text-white transition"
+                    >
+                      Log in
+                    </Link>
 
-                  <Link
-                    to="/register"
-                    onClick={closeMenu}
-                    className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A]"
-                  >
-                    Get Started
-                  </Link>
-                </>
-              ))}
-          </div>
-        )}
-      </nav>
-
-      {/* HERO */}
-      <section className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-16 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#241D35] bg-[#120F1B] mb-8">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#E4123A] pulse-dot" />
-          <span className="font-mono-custom text-[9px] sm:text-[11px] tracking-widest text-slate-400 uppercase">
-            Deepfake Detection · File Encryption
-          </span>
-        </div>
-
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold leading-tight max-w-3xl mx-auto">
-          Not every devil
-          <br />
-          is out to get you.
-        </h1>
-
-        <p className="mt-6 text-base md:text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
-          Devil.ai protects you from the other devils — the deepfakes, the
-          doctored evidence, the stolen faces. Upload, scan, know for sure.
-        </p>
-
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          {!loading && (
-            <Link
-              to={isAuthenticated ? "/dashboard" : "/register"}
-              className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center justify-center gap-2"
-            >
-              {isAuthenticated ? "Go to Dashboard" : "Get Started Free"}
-              <ArrowRight size={16} />
-            </Link>
+                    <Link
+                      to="/register"
+                      onClick={closeMenu}
+                      className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300 flex justify-start items-center gap-2 "
+                    >
+                      Started for free <ArrowRight size={16} />
+                    </Link>
+                  </>
+                ))}
+            </div>
           )}
+        </nav>
 
-          <a
-            href="#scanner"
-            className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium border border-[#241D35] hover:bg-[#120F1B] transition text-center"
-          >
-            See a live scan
-          </a>
-        </div>
+        {/* HERO */}
+        <section className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-16 text-center flex flex-col justify-center items-center">
+          <div className="relative w-fit max-w-full p-px rounded-full mb-8 mx-auto overflow-hidden">
+            {/* Single travelling light */}
+            <div className="absolute inset-0 rounded-full animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_240deg,#60a5fa_275deg,#93c5fd_295deg,#ffffff_310deg,transparent_330deg)]" />
 
-        {/* SIGNATURE: VERDICT SCANNER */}
-        <div id="scanner" className="mt-16 max-w-2xl mx-auto">
+            {/* Badge */}
+            <div className="relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2c3954]">
+              <span className="text-neutral-300 text-[10px] sm:text-sm whitespace-nowrap">
+                Deepfake detection & file encryption <span className="text-neutral-500">|</span>
+              </span>
+
+              <a
+                href="https://github.com/Codewithpabitra/Devil.ai"
+                className="flex shrink-0 items-center gap-0.5 text-neutral-50 text-[10px] sm:text-sm font-medium underline"
+              >
+                Github
+                <ChevronRight size={14} />
+              </a>
+            </div>
+          </div>
+
+          <h1 className=" text-4xl sm:text-5xl md:text-6xl font-bold max-w-3xl mx-auto text-[#85a6ef]">
+            <span className="text-neutral-100 ">Not every devil</span>
+            <br />
+            is out to get you.
+          </h1>
+
+          <p className="mt-6 text-base md:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed">
+            Devil.ai protects you from the other devils — the deepfakes, the
+            doctored evidence, the stolen faces. Upload, scan, know for sure.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {!loading && (
+              <Link
+                to={isAuthenticated ? "/dashboard" : "/register"}
+                className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300 flex justify-center items-center gap-1 "
+              >
+                {isAuthenticated ? "Go to Dashboard" : "Get Started Free"}
+                <ArrowRight size={15} />
+              </Link>
+            )}
+
+            <a
+              href="#scanner"
+              className="text-sm font-medium px-4 py-2 rounded-lg bg-neutral-300 text-black flex justify-center items-center gap-1 "
+            >
+              See a live scan <Play size={15} fill="" />
+            </a>
+          </div>
+
+          {/* SIGNATURE: VERDICT SCANNER */}
+          {/* <div id="scanner" className="mt-16 max-w-2xl mx-auto">
           <div className="relative rounded-2xl overflow-hidden border border-[#241D35] h-56 flex">
             <div className="w-1/2 h-full bg-linear-to-br from-[#3B0A14] to-[#1A0509] flex flex-col items-center justify-center gap-2">
               <span className="font-mono-custom text-[11px] tracking-widest text-red-400/70 uppercase">
@@ -253,26 +273,27 @@ const Landing = () => {
               </span>
             </div>
           </div>
-        </div>
+        </div> */}
 
-        {/* TRUST BAR */}
-        <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-          {[
-            "Journalists",
-            "Creators",
-            "Newsrooms",
-            "Fintech KYC",
-            "Everyday users",
-          ].map((p) => (
-            <span
-              key={p}
-              className="font-mono-custom text-xs px-3 py-1.5 rounded-full border border-[#241D35] text-slate-500"
-            >
-              {p}
-            </span>
-          ))}
-        </div>
-      </section>
+          {/* TRUST BAR */}
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
+            {[
+              "Journalists",
+              "Creators",
+              "Newsrooms",
+              "Fintech KYC",
+              "Everyday users",
+            ].map((p) => (
+              <span
+                key={p}
+                className="font-mono-custom text-sm sm:text-lg px-3 py-1.5 rounded-full "
+              >
+                {p}
+              </span>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* DASHBOARD MOCKUP */}
       <section className="max-w-4xl mx-auto px-6 py-16">
@@ -448,7 +469,7 @@ const Landing = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section className="max-w-4xl mx-auto px-6 py-20 text-center">
+      <section className="max-w-4xl mx-auto px-6 py-20 text-center flex flex-col justify-center items-center ">
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
           Stop trusting your eyes.
           <br />
@@ -458,10 +479,10 @@ const Landing = () => {
         {!loading && (
           <Link
             to={isAuthenticated ? "/dashboard" : "/register"}
-            className="inline-flex items-center gap-2 mt-4 px-7 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
+            className="text-sm font-medium px-4 py-2.5 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 text-white hover:from-[#4f8cff] hover:to-blue-500 transition-colors duration-300 flex justify-center items-center w-fit gap-1  "
           >
             {isAuthenticated ? "Go to Dashboard" : "Create free account"}
-            <ArrowRight size={16} />
+            <ArrowRight size={15} />
           </Link>
         )}
       </section>

@@ -21,7 +21,7 @@ const analysisSchema = new mongoose.Schema(
 
     result: {
       type: String,
-      enum: ["Real", "Deepfake", "Uncertain"],
+      enum: ["Real", "Deepfake Detected", "Uncertain"],
       required: true,
     },
 

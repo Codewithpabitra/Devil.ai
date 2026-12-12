@@ -1,21 +1,14 @@
-from fastapi import FastAPI, File, UploadFile
+import os
+import shutil
+import traceback
+import uuid
+
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-import shutil
-import os
-import uuid
-import base64
-from io import BytesIO
-
-from model import predict
-
+from model import predict, MODEL_SOURCE, FACE_DETECTION
 
 app = FastAPI()
-
-
-# --------------------------------------------------
-# CORS
-# --------------------------------------------------
 
 app.add_middleware(
     CORSMiddleware,
@@ -24,74 +17,35 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# --------------------------------------------------
-# Temporary upload directory
-# --------------------------------------------------
-
 TEMP_DIR = "temp_uploads"
-
 os.makedirs(TEMP_DIR, exist_ok=True)
 
-
-# --------------------------------------------------
-# Health check
-# --------------------------------------------------
 
 @app.get("/")
 def root():
     return {
-        "status": "Devil.ai ML service running"
+        "status": "Devil.ai ML service running",
+        "model": MODEL_SOURCE,
+        "faceDetection": FACE_DETECTION,
     }
 
 
-# --------------------------------------------------
-# Deepfake detection
-# --------------------------------------------------
-
+# plain `def` so FastAPI runs the heavy model call in a worker thread
 @app.post("/detect")
-async def detect(
-    file: UploadFile = File(...)
-):
+def detect(file: UploadFile = File(...)):
+    suffix = os.path.splitext(file.filename or "")[1].lower()
+    if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+        suffix = ".jpg"
 
-    file_path = os.path.join(
-        TEMP_DIR,
-        f"{uuid.uuid4()}_{file.filename}"
-    )
-
-    # Save uploaded image
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(
-            file.file,
-            buffer
-        )
+    path = os.path.join(TEMP_DIR, f"{uuid.uuid4()}{suffix}")
+    with open(path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
 
     try:
-
-        # Run ML model
-        result, heatmap_image = predict(
-            file_path
-        )
-
-        # Convert heatmap to PNG
-        buffer = BytesIO()
-
-        heatmap_image.save(
-            buffer,
-            format="PNG"
-        )
-
-        # Base64 encode
-        heatmap_base64 = base64.b64encode(
-            buffer.getvalue()
-        ).decode("utf-8")
-
-        result["heatmap"] = heatmap_base64
-
-        return result
-
+        return predict(path)
+    except Exception:
+        traceback.print_exc()
+        raise HTTPException(status_code=400, detail="Could not process the image")
     finally:
-
-        # Always delete uploaded image
-        if os.path.exists(file_path):
-            os.remove(file_path)
+        if os.path.exists(path):
+            os.remove(path)

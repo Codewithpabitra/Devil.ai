@@ -5,6 +5,6 @@ transformers
 torch==2.12.1+cpu
 pillow
 numpy
-matplotlib
+opencv-python-headless<5
 
 --extra-index-url https://download.pytorch.org/whl/cpu

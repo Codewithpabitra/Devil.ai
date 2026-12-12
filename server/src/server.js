@@ -6,13 +6,13 @@ const authRoutes = require("./routes/auth.routes");
 const mediaRoutes = require("./routes/media.routes");
 const analysisRoutes = require("./routes/analysis.routes");
 const cryptoRoutes = require("./routes/crypto.routes");
-
+const vaultRoutes = require("./routes/vault.routes");
 
 const app = express();
 
 connectDB();
 
-app.use(cors());
+app.use(cors({ exposedHeaders: ["X-Original-Name", "X-Original-Mime", "X-File-Sha256"] }));
 app.use(express.json());
 
 // test API
@@ -26,6 +26,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/media", mediaRoutes);
 app.use("/api/analysis", analysisRoutes);
 app.use("/api/crypto", cryptoRoutes);
+app.use("/api/vault", vaultRoutes);
 
 const PORT = process.env.PORT || 5000;
 

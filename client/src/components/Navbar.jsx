@@ -14,6 +14,7 @@ import {
   Menu,
   ChevronLeft,
   ChevronRight,
+  Archive
 } from "lucide-react";
 
 const Navbar = () => {
@@ -33,6 +34,7 @@ const Navbar = () => {
     { name: "Analysis History", path: "/history", icon: History },
     { name: "Encrypt", path: "/encrypt", icon: Lock },
     { name: "Decrypt", path: "/decrypt", icon: Unlock },
+    { name: "Vault", path: "/vault", icon: Archive },
   ];
 
   return (

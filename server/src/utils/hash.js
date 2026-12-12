@@ -1,11 +1,9 @@
 const crypto = require("crypto");
 const fs = require("fs");
 
-const generateFileHash = (filePath) => {
-  const fileBuffer = fs.readFileSync(filePath);
-  const hash = crypto.createHash("sha256");
-  hash.update(fileBuffer);
-  return hash.digest("hex");
-};
+const hashBuffer = (buffer) =>
+  crypto.createHash("sha256").update(buffer).digest("hex");
 
-module.exports = { generateFileHash };
+const generateFileHash = (filePath) => hashBuffer(fs.readFileSync(filePath));
+
+module.exports = { generateFileHash, hashBuffer };

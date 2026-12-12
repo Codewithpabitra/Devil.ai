@@ -1,12 +1,14 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import api from "../api/axios";
+import { Link } from "react-router-dom"
 
 const Encrypt = () => {
   const [file, setFile] = useState(null);
   const [secretKey, setSecretKey] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
 
   const handleEncrypt = async () => {
     if (!file || !secretKey) {
@@ -15,6 +17,7 @@ const Encrypt = () => {
     }
     setLoading(true);
     setError("");
+    setSaved(false);
 
     const formData = new FormData();
     formData.append("file", file);
@@ -33,6 +36,8 @@ const Encrypt = () => {
       document.body.appendChild(link);
       link.click();
       link.remove();
+      setSaved(true);
+      
     } catch (err) {
       setError("Encryption failed");
     } finally {
@@ -72,6 +77,13 @@ const Encrypt = () => {
           {error && (
             <p className="text-red-400 text-sm mb-4 bg-red-950/50 p-2 rounded">
               {error}
+            </p>
+          )}
+
+          {saved && (
+            <p className="text-emerald-400 text-sm mb-4 bg-emerald-950/40 p-2 rounded">
+              Encrypted and saved to your{" "}
+              <Link to="/vault" className="underline">Vault</Link>.
             </p>
           )}
 

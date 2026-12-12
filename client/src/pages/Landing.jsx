@@ -9,6 +9,7 @@ import {
   X,
   ArrowRight,
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 const verdicts = [
   { text: "ANALYZING FRAME 04/12...", color: "text-slate-400" },
@@ -35,28 +36,38 @@ const Landing = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [verdictIndex, setVerdictIndex] = useState(0);
 
+  const { isAuthenticated, loading } = useAuth();
+
   useEffect(() => {
     const interval = setInterval(() => {
       setVerdictIndex((i) => (i + 1) % verdicts.length);
     }, 1800);
+
     return () => clearInterval(interval);
   }, []);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <div className="min-h-screen bg-[#08070C] text-[#F5F3FA] font-[Inter] overflow-x-hidden">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
         .font-display { font-family: 'Space Grotesk', sans-serif; }
         .font-mono-custom { font-family: 'JetBrains Mono', monospace; }
+
         @keyframes scanSweep {
           0%, 100% { left: 2%; }
           50% { left: 96%; }
         }
+
         .scan-beam { animation: scanSweep 3.2s ease-in-out infinite; }
+
         @keyframes softPulse {
           0%, 100% { opacity: 0.5; }
           50% { opacity: 1; }
         }
+
         .pulse-dot { animation: softPulse 2s ease-in-out infinite; }
       `}</style>
 
@@ -69,42 +80,105 @@ const Landing = () => {
           </span>
 
           <div className="hidden md:flex items-center gap-8 text-sm text-slate-300">
-            <a href="#features" className="hover:text-white transition">Features</a>
-            <a href="#how-it-works" className="hover:text-white transition">How it works</a>
-            <a href="#security" className="hover:text-white transition">Security</a>
+            <a href="#features" className="hover:text-white transition">
+              Features
+            </a>
+            <a href="#how-it-works" className="hover:text-white transition">
+              How it works
+            </a>
+            <a href="#security" className="hover:text-white transition">
+              Security
+            </a>
           </div>
 
+          {/* DESKTOP AUTH BUTTONS */}
           <div className="hidden md:flex items-center gap-3">
-            <Link to="/login" className="text-sm text-slate-300 hover:text-white transition">
-              Log in
-            </Link>
-            <Link
-              to="/register"
-              className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
-            >
-              Get Started
-            </Link>
+            {!loading &&
+              (isAuthenticated ? (
+                <Link
+                  to="/dashboard"
+                  className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center gap-2"
+                >
+                  Dashboard
+                  <ArrowRight size={16} />
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    className="text-sm text-slate-300 hover:text-white transition"
+                  >
+                    Log in
+                  </Link>
+
+                  <Link
+                    to="/register"
+                    className="text-sm font-medium px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
+                  >
+                    Get Started
+                  </Link>
+                </>
+              ))}
           </div>
 
+          {/* MOBILE MENU BUTTON */}
           <button
             className="md:hidden text-slate-300"
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
 
+        {/* MOBILE MENU */}
         {menuOpen && (
           <div className="md:hidden px-6 pb-4 flex flex-col gap-3 border-t border-[#241D35] pt-4">
-            <a href="#features" onClick={() => setMenuOpen(false)} className="text-sm text-slate-300">Features</a>
-            <a href="#how-it-works" onClick={() => setMenuOpen(false)} className="text-sm text-slate-300">How it works</a>
-            <Link to="/login" className="text-sm text-slate-300">Log in</Link>
-            <Link
-              to="/register"
-              className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A]"
+            <a
+              href="#features"
+              onClick={closeMenu}
+              className="text-sm text-slate-300 hover:text-white transition"
             >
-              Get Started
-            </Link>
+              Features
+            </a>
+
+            <a
+              href="#how-it-works"
+              onClick={closeMenu}
+              className="text-sm text-slate-300 hover:text-white transition"
+            >
+              How it works
+            </a>
+
+            {!loading &&
+              (isAuthenticated ? (
+                <Link
+                  to="/dashboard"
+                  onClick={closeMenu}
+                  className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A] flex items-center justify-center gap-2"
+                >
+                  Dashboard
+                  <ArrowRight size={16} />
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    to="/login"
+                    onClick={closeMenu}
+                    className="text-sm text-slate-300 hover:text-white transition"
+                  >
+                    Log in
+                  </Link>
+
+                  <Link
+                    to="/register"
+                    onClick={closeMenu}
+                    className="text-sm font-medium text-center px-4 py-2 rounded-lg bg-linear-to-r from-[#8B5CF6] to-[#E4123A]"
+                  >
+                    Get Started
+                  </Link>
+                </>
+              ))}
           </div>
         )}
       </nav>
@@ -113,7 +187,7 @@ const Landing = () => {
       <section className="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-16 text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#241D35] bg-[#120F1B] mb-8">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E4123A] pulse-dot" />
-          <span className="font-mono-custom  text-[9px] sm:text-[11px] tracking-widest text-slate-400 uppercase">
+          <span className="font-mono-custom text-[9px] sm:text-[11px] tracking-widest text-slate-400 uppercase">
             Deepfake Detection · File Encryption
           </span>
         </div>
@@ -130,12 +204,16 @@ const Landing = () => {
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
-            to="/register"
-            className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center justify-center gap-2"
-          >
-            Get Started Free <ArrowRight size={16} />
-          </Link>
+          {!loading && (
+            <Link
+              to={isAuthenticated ? "/dashboard" : "/register"}
+              className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition flex items-center justify-center gap-2"
+            >
+              {isAuthenticated ? "Go to Dashboard" : "Get Started Free"}
+              <ArrowRight size={16} />
+            </Link>
+          )}
+
           <a
             href="#scanner"
             className="w-full sm:w-auto px-6 py-3 rounded-lg font-medium border border-[#241D35] hover:bg-[#120F1B] transition text-center"
@@ -155,6 +233,7 @@ const Landing = () => {
                 Deepfakes
               </span>
             </div>
+
             <div className="w-1/2 h-full bg-linear-to-bl from-[#1E1033] to-[#0B0715] flex flex-col items-center justify-center gap-2">
               <span className="font-mono-custom text-[11px] tracking-widest text-violet-400/70 uppercase">
                 Us
@@ -167,7 +246,9 @@ const Landing = () => {
             <div className="scan-beam absolute top-0 h-full w-0.5 bg-white shadow-[0_0_20px_4px_rgba(255,255,255,0.4)]" />
 
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#08070C]/90 border border-[#241D35]">
-              <span className={`font-mono-custom text-xs ${verdicts[verdictIndex].color}`}>
+              <span
+                className={`font-mono-custom text-xs ${verdicts[verdictIndex].color}`}
+              >
                 {verdicts[verdictIndex].text}
               </span>
             </div>
@@ -176,16 +257,20 @@ const Landing = () => {
 
         {/* TRUST BAR */}
         <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-          {["Journalists", "Creators", "Newsrooms", "Fintech KYC", "Everyday users"].map(
-            (p) => (
-              <span
-                key={p}
-                className="font-mono-custom text-xs px-3 py-1.5 rounded-full border border-[#241D35] text-slate-500"
-              >
-                {p}
-              </span>
-            )
-          )}
+          {[
+            "Journalists",
+            "Creators",
+            "Newsrooms",
+            "Fintech KYC",
+            "Everyday users",
+          ].map((p) => (
+            <span
+              key={p}
+              className="font-mono-custom text-xs px-3 py-1.5 rounded-full border border-[#241D35] text-slate-500"
+            >
+              {p}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -194,12 +279,14 @@ const Landing = () => {
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-3">
           See it before you believe it
         </h2>
+
         <p className="text-slate-400 text-center mb-10 max-w-md mx-auto">
           Every scan, every verdict, tracked in one place.
         </p>
 
         <MacWindow title="devil.ai/dashboard">
           <p className="text-sm text-slate-400 mb-4">Welcome back, Samay</p>
+
           <div className="grid grid-cols-3 gap-3 mb-5">
             {[
               { label: "Total Analyses", value: "24" },
@@ -213,14 +300,25 @@ const Landing = () => {
                 <p className="text-[10px] text-slate-500 font-mono-custom uppercase">
                   {s.label}
                 </p>
-                <p className="text-xl font-display font-bold mt-1">{s.value}</p>
+                <p className="text-xl font-display font-bold mt-1">
+                  {s.value}
+                </p>
               </div>
             ))}
           </div>
+
           <div className="space-y-2">
             {[
-              { name: "video_presentation.mp4", result: "Deepfake Detected", ok: false },
-              { name: "profile_photo.jpg", result: "Real", ok: true },
+              {
+                name: "video_presentation.mp4",
+                result: "Deepfake Detected",
+                ok: false,
+              },
+              {
+                name: "profile_photo.jpg",
+                result: "Real",
+                ok: true,
+              },
             ].map((row) => (
               <div
                 key={row.name}
@@ -274,10 +372,14 @@ const Landing = () => {
               className="p-5 rounded-xl border border-[#241D35] bg-[#0D0B14] hover:border-[#3A3050] transition"
             >
               <f.icon className={`${f.color} mb-4`} size={22} />
+
               <h3 className="font-display font-semibold text-base mb-2">
                 {f.title}
               </h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{f.desc}</p>
+
+              <p className="text-sm text-slate-400 leading-relaxed">
+                {f.desc}
+              </p>
             </div>
           ))}
         </div>
@@ -290,18 +392,26 @@ const Landing = () => {
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">
               A verdict you can actually read
             </h2>
+
             <p className="text-slate-400 leading-relaxed">
               No jargon, no black box. Just a result, a confidence score, and
               a fingerprint you can verify later — on your terms.
             </p>
           </div>
+
           <MacWindow title="devil.ai/result">
             <p className="text-xs text-slate-500 mb-1">Prediction</p>
+
             <p className="text-2xl font-display font-bold text-red-400 mb-4">
               Deepfake Detected
             </p>
+
             <p className="text-xs text-slate-500 mb-1">Confidence Score</p>
-            <p className="text-lg font-mono-custom text-slate-200 mb-4">92.35%</p>
+
+            <p className="text-lg font-mono-custom text-slate-200 mb-4">
+              92.35%
+            </p>
+
             <div className="flex justify-between text-xs font-mono-custom text-slate-500 border-t border-[#241D35] pt-3">
               <span>SHA-256</span>
               <span className="truncate max-w-35">a3f5c1de7b2c...</span>
@@ -315,6 +425,7 @@ const Landing = () => {
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12">
           How it works
         </h2>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             { n: "01", t: "Upload", d: "Drop in an image, no signup drama." },
@@ -322,8 +433,14 @@ const Landing = () => {
             { n: "03", t: "Know", d: "Get a verdict, a score, a fingerprint." },
           ].map((s) => (
             <div key={s.n} className="text-center md:text-left">
-              <span className="font-mono-custom text-sm text-[#8B5CF6]">{s.n}</span>
-              <h3 className="font-display font-semibold text-lg mt-2 mb-1">{s.t}</h3>
+              <span className="font-mono-custom text-sm text-[#8B5CF6]">
+                {s.n}
+              </span>
+
+              <h3 className="font-display font-semibold text-lg mt-2 mb-1">
+                {s.t}
+              </h3>
+
               <p className="text-sm text-slate-400">{s.d}</p>
             </div>
           ))}
@@ -337,12 +454,16 @@ const Landing = () => {
           <br />
           Start trusting the scan.
         </h2>
-        <Link
-          to="/register"
-          className="inline-block mt-4 px-7 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
-        >
-          Create free account
-        </Link>
+
+        {!loading && (
+          <Link
+            to={isAuthenticated ? "/dashboard" : "/register"}
+            className="inline-flex items-center gap-2 mt-4 px-7 py-3 rounded-lg font-medium bg-linear-to-r from-[#8B5CF6] to-[#E4123A] hover:opacity-90 transition"
+          >
+            {isAuthenticated ? "Go to Dashboard" : "Create free account"}
+            <ArrowRight size={16} />
+          </Link>
+        )}
       </section>
 
       {/* FOOTER */}
@@ -352,8 +473,10 @@ const Landing = () => {
             Devil<span className="text-[#E4123A]">.</span>
             <span className="text-[#8B5CF6]">ai</span>
           </span>
+
           <p className="text-sm text-slate-500 text-center">
-            &copy; {new Date().getFullYear()} Devil.ai - built to hunt the devils in your feed.
+            &copy; {new Date().getFullYear()} Devil.ai - built to hunt the devils
+            in your feed.
           </p>
         </div>
       </footer>

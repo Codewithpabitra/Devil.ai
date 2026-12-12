@@ -1,4 +1,9 @@
-import { createContext, useState, useEffect } from "react";
+import {
+  createContext,
+  useState,
+  useEffect,
+  useContext,
+} from "react";
 import api from "../api/axios";
 
 export const AuthContext = createContext();
@@ -9,23 +14,36 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const storedUser = localStorage.getItem("user");
+
     if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
+
     setLoading(false);
   }, []);
 
   const register = async (name, email, password) => {
-    const res = await api.post("/auth/register", { name, email, password });
+    const res = await api.post("/auth/register", {
+      name,
+      email,
+      password,
+    });
+
     localStorage.setItem("token", res.data.token);
     localStorage.setItem("user", JSON.stringify(res.data.user));
+
     setUser(res.data.user);
   };
 
   const login = async (email, password) => {
-    const res = await api.post("/auth/login", { email, password });
+    const res = await api.post("/auth/login", {
+      email,
+      password,
+    });
+
     localStorage.setItem("token", res.data.token);
     localStorage.setItem("user", JSON.stringify(res.data.user));
+
     setUser(res.data.user);
   };
 
@@ -36,8 +54,24 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, register, login, logout }}>
+    <AuthContext.Provider
+      value={{ user, loading, register, login, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );
+};
+
+// Custom authentication hook
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used within an AuthProvider");
+  }
+
+  return {
+    ...context,
+    isAuthenticated: !!context.user,
+  };
 };

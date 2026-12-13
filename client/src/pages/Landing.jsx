@@ -16,6 +16,9 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 import logo from "../../public/favicon.png"
+import ThreatShowcase from "../components/ThreatShowcase";
+import Features from "../components/Features";
+import Footer from "../components/Footer";
 
 const verdicts = [
   { text: "ANALYZING FRAME 04/12...", color: "text-slate-400" },
@@ -27,11 +30,11 @@ const verdicts = [
 ];
 
 const MacWindow = ({ title, children }) => (
-  <div className="rounded-xl overflow-hidden border border-[#241D35] bg-[#0D0B14] shadow-2xl shadow-black/50">
-    <div className="flex items-center gap-2 px-4 py-3 bg-[#120F1B] border-b border-[#241D35]">
-      <span className="w-3 h-3 rounded-full bg-[#E4123A]" />
-      <span className="w-3 h-3 rounded-full bg-[#F5A623]" />
-      <span className="w-3 h-3 rounded-full bg-[#3DD68C]" />
+  <div className="rounded-xl overflow-hidden shadow-lg shadow-black/20">
+    <div className="flex items-center gap-2 px-4 py-3">
+      <span className="w-3 h-3 rounded-full bg-red-500" />
+      <span className="w-3 h-3 rounded-full bg-yellow-400" />
+      <span className="w-3 h-3 rounded-full bg-green-500" />
       <span className="ml-3 text-xs font-mono text-slate-500">{title}</span>
     </div>
     <div className="p-5">{children}</div>
@@ -86,7 +89,10 @@ const Landing = () => {
               Devil.ai
             </div>
 
-            <div className="hidden md:flex items-center gap-8 text-sm text-slate-300">
+            <div className="hidden md:flex items-center gap-5 text-sm text-slate-300">
+              <a href="/docs" className="hover:text-white transition">
+                Docs
+              </a>
               <a href="#features" className="hover:text-white transition">
                 Features
               </a>
@@ -235,7 +241,7 @@ const Landing = () => {
             )}
 
             <a
-              href="#scanner"
+              href="#features"
               className="text-sm font-medium px-4 py-2 rounded-lg bg-neutral-300 text-black flex justify-center items-center gap-1 "
             >
               See a live scan <Play size={15} fill="" />
@@ -296,115 +302,10 @@ const Landing = () => {
       </div>
 
       {/* DASHBOARD MOCKUP */}
-      <section className="max-w-4xl mx-auto px-6 py-16">
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-3">
-          See it before you believe it
-        </h2>
-
-        <p className="text-slate-400 text-center mb-10 max-w-md mx-auto">
-          Every scan, every verdict, tracked in one place.
-        </p>
-
-        <MacWindow title="devil.ai/dashboard">
-          <p className="text-sm text-slate-400 mb-4">Welcome back, Samay</p>
-
-          <div className="grid grid-cols-3 gap-3 mb-5">
-            {[
-              { label: "Total Analyses", value: "24" },
-              { label: "Threats Detected", value: "5" },
-              { label: "Files Secured", value: "18" },
-            ].map((s) => (
-              <div
-                key={s.label}
-                className="bg-[#120F1B] border border-[#241D35] rounded-lg p-3"
-              >
-                <p className="text-[10px] text-slate-500 font-mono-custom uppercase">
-                  {s.label}
-                </p>
-                <p className="text-xl font-display font-bold mt-1">
-                  {s.value}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-2">
-            {[
-              {
-                name: "video_presentation.mp4",
-                result: "Deepfake Detected",
-                ok: false,
-              },
-              {
-                name: "profile_photo.jpg",
-                result: "Real",
-                ok: true,
-              },
-            ].map((row) => (
-              <div
-                key={row.name}
-                className="flex items-center justify-between text-sm bg-[#120F1B] border border-[#241D35] rounded-lg px-3 py-2"
-              >
-                <span className="text-slate-300">{row.name}</span>
-                <span className={row.ok ? "text-emerald-400" : "text-red-400"}>
-                  {row.result}
-                </span>
-              </div>
-            ))}
-          </div>
-        </MacWindow>
-      </section>
+      <ThreatShowcase />
 
       {/* FEATURES */}
-      <section id="features" className="max-w-6xl mx-auto px-6 py-16">
-        <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12">
-          Four ways we've got your back
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              icon: ShieldCheck,
-              title: "Every pixel, questioned.",
-              desc: "Upload an image and get a real-or-fake verdict with a confidence score.",
-              color: "text-violet-400",
-            },
-            {
-              icon: Lock,
-              title: "Lock it before it leaks.",
-              desc: "Encrypt any file with your own secret key. Only you can open it again.",
-              color: "text-red-400",
-            },
-            {
-              icon: Fingerprint,
-              title: "Proof it's still yours.",
-              desc: "Every file gets a unique fingerprint — tamper with a pixel, it won't match.",
-              color: "text-violet-400",
-            },
-            {
-              icon: History,
-              title: "Nothing gets lost.",
-              desc: "Every scan you've run, searchable in one place — your own evidence trail.",
-              color: "text-red-400",
-            },
-          ].map((f) => (
-            <div
-              key={f.title}
-              className="p-5 rounded-xl border border-[#241D35] bg-[#0D0B14] hover:border-[#3A3050] transition"
-            >
-              <f.icon className={`${f.color} mb-4`} size={22} />
-
-              <h3 className="font-display font-semibold text-base mb-2">
-                {f.title}
-              </h3>
-
-              <p className="text-sm text-slate-400 leading-relaxed">
-                {f.desc}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <Features />
 
       {/* RESULT CARD MOCKUP */}
       <section className="max-w-4xl mx-auto px-6 py-16">
@@ -421,19 +322,19 @@ const Landing = () => {
           </div>
 
           <MacWindow title="devil.ai/result">
-            <p className="text-xs text-slate-500 mb-1">Prediction</p>
+            <p className="text-xs text-slate-700 mb-1">Prediction</p>
 
-            <p className="text-2xl font-display font-bold text-red-400 mb-4">
+            <p className="text-2xl font-display font-bold text-red-500 mb-4">
               Deepfake Detected
             </p>
 
-            <p className="text-xs text-slate-500 mb-1">Confidence Score</p>
+            <p className="text-xs text-slate-700 mb-1">Confidence Score</p>
 
-            <p className="text-lg font-mono-custom text-slate-200 mb-4">
+            <p className="text-lg font-mono-custom text-slate-700 mb-4 font-medium">
               92.35%
             </p>
 
-            <div className="flex justify-between text-xs font-mono-custom text-slate-500 border-t border-[#241D35] pt-3">
+            <div className="flex justify-between text-xs font-mono-custom text-slate-500 border-t border-[#312942] pt-3">
               <span>SHA-256</span>
               <span className="truncate max-w-35">a3f5c1de7b2c...</span>
             </div>
@@ -454,7 +355,7 @@ const Landing = () => {
             { n: "03", t: "Know", d: "Get a verdict, a score, a fingerprint." },
           ].map((s) => (
             <div key={s.n} className="text-center md:text-left">
-              <span className="font-mono-custom text-sm text-[#8B5CF6]">
+              <span className="font-mono-custom text-sm sm:text-lg font-medium text-[#3181ff] ">
                 {s.n}
               </span>
 
@@ -469,8 +370,8 @@ const Landing = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section className="max-w-4xl mx-auto px-6 py-20 text-center flex flex-col justify-center items-center ">
-        <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
+      <section className="max-w-4xl mx-auto px-6 py-15 text-center flex flex-col justify-center items-center ">
+        <h2 className="font-display text-xl sm:text-2xl md:text-4xl font-bold mb-4">
           Stop trusting your eyes.
           <br />
           Start trusting the scan.
@@ -488,19 +389,7 @@ const Landing = () => {
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#241D35]">
-        <div className="max-w-6xl mx-auto px-6 py-7 flex flex-col md:flex-row items-center justify-between gap-4">
-          <span className="font-display font-bold text-lg">
-            Devil<span className="text-[#E4123A]">.</span>
-            <span className="text-[#8B5CF6]">ai</span>
-          </span>
-
-          <p className="text-sm text-slate-500 text-center">
-            &copy; {new Date().getFullYear()} Devil.ai - built to hunt the devils
-            in your feed.
-          </p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

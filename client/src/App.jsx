@@ -9,6 +9,7 @@ import Encrypt from "./pages/Encrypt";
 import Decrypt from "./pages/Decrypt";
 import Landing from "./pages/Landing";
 import Vault from "./pages/Vault";
+import NotFound from "./pages/NotFound";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
       <Route path="/encrypt" element={<Encrypt />} />
       <Route path="/decrypt" element={<Decrypt />} />
       <Route path="/vault" element={<Vault />} />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

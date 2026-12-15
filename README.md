@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.png" width="120" height="100" alt="Devil.ai logo" />
+  <img src="./client/public/favicon.png" width="120" height="100" alt="Devil.ai logo" />
 </p>
 
 <h1 align="center">Devil.ai</h1>
@@ -61,7 +61,7 @@ What sets Devil.ai apart from a plain "upload and detect" tool:
 | Self-watermarking (steganography) for ownership proof | 🚧 Planned |
 | Public "verify a link" tool (no login) | 🚧 Planned |
 | REST API / webhooks for third-party integration | 🚧 Planned |
-| Live deployment | 🚧 Planned |
+| Live deployment | ✅ Done |
 | Improved/fine-tuned detection model | 🚧 Planned |
 
 ## Known Limitations

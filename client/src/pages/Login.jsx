@@ -1,13 +1,14 @@
 import { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ShieldCheck, Eye, EyeOff } from "lucide-react";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -28,80 +29,130 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col gap-3 items-center justify-center bg-slate-950">
-      <Link
-        to="/"
-        className="text-lg text-white flex items-center gap-1"
-      >
-        <ArrowLeft size={20} />
-        Back to home
-      </Link>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f7f9fd] px-5 py-12">
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-40 top-10 h-96 w-96 rounded-full bg-blue-200/30 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-indigo-200/30 blur-[120px]" />
 
-      <form
-        onSubmit={handleSubmit}
-        className="bg-slate-900 p-8 rounded-xl w-full max-w-sm border border-slate-800"
-      >
-        <h1 className="text-2xl font-bold text-white mb-1">
-          Devil.ai
-        </h1>
-
-        <p className="text-slate-400 text-sm mb-6">
-          Intelligent Multimedia Security & Privacy Platform
-        </p>
-
-        {error && (
-          <p className="text-red-400 text-sm mb-4 bg-red-950/50 p-2 rounded">
-            {error}
-          </p>
-        )}
-
-        <label className="text-slate-300 text-sm">
-          Email
-        </label>
-
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full mb-4 mt-1 p-2 rounded bg-slate-800 text-white outline-none"
-          required
-        />
-
-        <label className="text-slate-300 text-sm">
-          Password
-        </label>
-
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full mb-6 mt-1 p-2 rounded bg-slate-800 text-white outline-none"
-          required
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-60 disabled:cursor-not-allowed text-white py-2 rounded font-medium flex items-center justify-center gap-2"
+      <div className="relative z-10 w-full max-w-md">
+        {/* Back to home */}
+        <Link
+          to="/"
+          className="mb-8 inline-flex items-center gap-2 text-sm text-slate-500 transition hover:text-[#143e9c]"
         >
-          {loading ? (
-            <>
-              <span className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              Logging in...
-            </>
-          ) : (
-            "Login"
-          )}
-        </button>
+          <ArrowLeft size={16} />
+          Back to home
+        </Link>
 
-        <p className="text-slate-400 text-sm mt-4 text-center">
-          Don't have an account?{" "}
-          <Link to="/register" className="text-purple-400">
-            Register here
-          </Link>
+        {/* Login card */}
+        <div className="rounded-2xl border border-[#e2eaf7] bg-white p-7 shadow-[0_12px_45px_rgba(35,75,140,0.06)] sm:p-9">
+          {/* Brand */}
+          <div className="mb-7">
+            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf3ff] text-[#3978dc]">
+              <ShieldCheck size={23} strokeWidth={1.8} />
+            </div>
+
+            <h1 className="text-2xl font-semibold tracking-tight text-[#102b59]">
+              Welcome back
+            </h1>
+
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              Sign in to continue protecting your digital world.
+            </p>
+          </div>
+
+          {/* Error */}
+          {error && (
+            <div className="mb-5 rounded-lg border border-red-100 bg-red-50 px-3 py-2.5 text-sm text-red-600">
+              {error}
+            </div>
+          )}
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Email */}
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#263b5c]">
+                Email address
+              </label>
+
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-lg border border-[#dce5f2] bg-[#fbfcff] px-3.5 py-3 text-sm text-[#102b59] outline-none transition placeholder:text-slate-400 focus:border-[#6b9bea] focus:bg-white focus:ring-3 focus:ring-blue-100"
+                required
+              />
+            </div>
+
+            {/* Password */}
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#263b5c]">
+                Password
+              </label>
+
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                  className="w-full rounded-lg border border-[#dce5f2] bg-[#fbfcff] px-3.5 py-3 pr-11 text-sm text-[#102b59] outline-none transition placeholder:text-slate-400 focus:border-[#6b9bea] focus:bg-white focus:ring-3 focus:ring-blue-100"
+                  required
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="absolute inset-y-0 right-0 flex items-center justify-center px-3 text-slate-400 transition hover:text-[#3978dc]"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  title={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? (
+                    <EyeOff size={18} strokeWidth={1.8} />
+                  ) : (
+                    <Eye size={18} strokeWidth={1.8} />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 px-4 py-3 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:from-[#4f8cff] hover:to-blue-500 hover:shadow-md hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+            >
+              {loading ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  Logging in...
+                </>
+              ) : (
+                "Sign in"
+              )}
+            </button>
+          </form>
+
+          {/* Register link */}
+          <p className="mt-7 text-center text-sm text-slate-500">
+            Don't have an account?{" "}
+            <Link
+              to="/register"
+              className="font-medium text-[#3978dc] transition hover:text-[#143e9c]"
+            >
+              Create account
+            </Link>
+          </p>
+        </div>
+
+        {/* Footer */}
+        <p className="mt-7 text-center text-xs text-slate-400">
+          © {new Date().getFullYear()} Devil.ai. Built for a more trustworthy internet.
         </p>
-      </form>
-    </div>
+      </div>
+    </main>
   );
 };
 

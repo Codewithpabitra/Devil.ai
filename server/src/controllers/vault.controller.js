@@ -34,18 +34,34 @@ exports.unlockFile = async (req, res) => {
     if (!secretKey) return res.status(400).json({ message: "Secret key is required" });
 
     const doc = await EncryptedFile.findOne({ _id: req.params.id, user: req.user._id });
-    if (!doc) return res.status(404).json({ message: "File not found" });
+    if (!doc) return res.status(404).json({ message: "File record not found" });
 
-    let decrypted;
+    // 1. is the ciphertext still on disk?
+    let encrypted;
     try {
-      decrypted = decryptBuffer(fs.readFileSync(diskPath(doc)), secretKey);
+      encrypted = fs.readFileSync(diskPath(doc));
     } catch {
-      return res.status(400).json({ message: "Wrong key or corrupted file" });
+      console.error("[vault] ciphertext missing on disk:", diskPath(doc));
+      return res.status(410).json({ message: "The encrypted file is missing on the server, so it cannot be decrypted" });
     }
 
-    // A wrong key can rarely still produce valid padding; the stored SHA-256 catches that
+    // 2. is it intact? (16-byte IV + whole 16-byte blocks)
+    if (encrypted.length < 32 || encrypted.length % 16 !== 0) {
+      console.error("[vault] ciphertext damaged, size:", encrypted.length);
+      return res.status(422).json({ message: "The encrypted file is damaged" });
+    }
+
+    // 3. now it really is about the key
+    let decrypted;
+    try {
+      decrypted = decryptBuffer(encrypted, secretKey);
+    } catch {
+      console.error("[vault] wrong key (padding), key length:", secretKey.length);
+      return res.status(400).json({ message: "Wrong key" });
+    }
     if (hashBuffer(decrypted) !== doc.fileHash) {
-      return res.status(400).json({ message: "Wrong key or corrupted file" });
+      console.error("[vault] wrong key (hash mismatch), key length:", secretKey.length);
+      return res.status(400).json({ message: "Wrong key" });
     }
 
     res.set({
@@ -56,7 +72,8 @@ exports.unlockFile = async (req, res) => {
     });
     res.send(decrypted);
   } catch (error) {
-    res.status(500).json({ message: "Unlock failed" });
+    console.error("[vault] unlock error:", error);
+    res.status(500).json({ message: "Server error while unlocking" });
   }
 };
 

@@ -60,7 +60,17 @@ const VaultCard = ({ file, onDeleted }) => {
       setSecretKey("");
       setOpen(false);
     } catch (err) {
-      setError("Wrong key or corrupted file");
+      let message = "Unlock failed";
+      const data = err.response?.data;
+      if (data instanceof Blob) {
+        try {
+          message = JSON.parse(await data.text()).message || message;
+        } catch {}
+      } else if (!err.response) {
+        message = "Cannot reach the server";
+      }
+      if (err.response?.status === 401) message = "Session expired, please log in again";
+      setError(message);
     } finally {
       setLoading(false);
     }

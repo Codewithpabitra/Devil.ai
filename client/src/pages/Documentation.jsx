@@ -174,7 +174,7 @@ function DocsLayout({
                             All documentation
                         </Link>
                         <Link
-                            to="/login"
+                            to="/dashboard"
                             className="rounded-lg bg-linear-to-b from-[#4f8cff] to-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-md"
                         >
                             Open Dashboard
@@ -657,46 +657,580 @@ const LegalLayout = ({ title, description, children }) => (
     </div>
 );
 
+
 export function Terms() {
     return (
         <LegalLayout
             title="Terms & Conditions"
-            description="Terms governing your access to and use of Devil.ai."
+            description="Please read these terms carefully before using Devil.ai."
         >
-            <h2 className="mb-3 font-bold text-[#102b59]">Draft — legal review required</h2>
-            <p>
-                This is a placeholder. Before publication, add the provider's legal
-                identity, permitted use, account responsibilities, intellectual
-                property terms, disclaimers, limitations of liability, termination
-                provisions, governing law, and dispute resolution process.
-            </p>
-            <p className="mt-4">
-                Do not publish this placeholder as a final legal agreement.
-            </p>
+            <div className="space-y-8 text-[#526581] leading-7">
+                <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+                    <p className="font-semibold text-[#102b59]">
+                        Important Notice
+                    </p>
+                    <p className="mt-1 text-sm">
+                        These Terms & Conditions are a draft and require legal review
+                        before publication. Replace the provider and contact placeholders
+                        before making this page publicly available.
+                    </p>
+                </div>
+
+                <section>
+                    <h2>1. Acceptance of Terms</h2>
+                    <p>
+                        By accessing or using Devil.ai, you agree to these Terms &
+                        Conditions and any applicable policies referenced here.
+                        If you do not agree with these terms, you should stop using
+                        the service.
+                    </p>
+                    <p>
+                        These terms apply to all visitors, registered users, and
+                        individuals accessing any feature of Devil.ai.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>2. About Devil.ai</h2>
+                    <p>
+                        Devil.ai is a media analysis and file security platform
+                        designed to help users examine digital media for potential
+                        manipulation and use available file encryption and vault
+                        features.
+                    </p>
+                    <p>
+                        The platform may include AI-powered media analysis, face-related
+                        analysis, analysis history, file encryption, file decryption,
+                        and secure vault functionality.
+                    </p>
+                    <p>
+                        Devil.ai is provided by [Devil.ai].
+                    </p>
+                </section>
+
+                <section>
+                    <h2>3. Eligibility and User Accounts</h2>
+                    <p>
+                        You must provide accurate information when creating an account
+                        and keep your account information up to date.
+                    </p>
+                    <ul>
+                        <li>You are responsible for maintaining your login credentials.</li>
+                        <li>You must not share your account without authorization.</li>
+                        <li>You are responsible for activities performed through your account.</li>
+                        <li>You must notify the service operator if you suspect unauthorized access.</li>
+                        <li>You must not impersonate another person or provide misleading information.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>4. Acceptable Use</h2>
+                    <p>
+                        You agree to use Devil.ai only for lawful purposes. You must not:
+                    </p>
+                    <ul>
+                        <li>Upload content that you do not have the right or permission to use.</li>
+                        <li>Use the service to harass, threaten, defame, or harm others.</li>
+                        <li>Upload illegal content or content that violates another person's rights.</li>
+                        <li>Attempt to gain unauthorized access to the platform or its infrastructure.</li>
+                        <li>Interfere with the operation, availability, or security of the service.</li>
+                        <li>Use the platform to distribute malware or malicious files.</li>
+                        <li>Reverse engineer or exploit the service except where applicable law permits it.</li>
+                        <li>Use analysis results to make unsupported accusations about individuals.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>5. Uploaded Media and User Responsibilities</h2>
+                    <p>
+                        Users may upload images, videos, or other supported media for
+                        analysis. You retain responsibility for the content you upload.
+                    </p>
+                    <p>By uploading media, you confirm that:</p>
+                    <ul>
+                        <li>You own the content or have the necessary permission to upload it.</li>
+                        <li>Your upload does not violate privacy, copyright, or other legal rights.</li>
+                        <li>You have any consent required for processing identifiable individuals' media.</li>
+                        <li>You understand that uploaded media is processed by the platform's services.</li>
+                    </ul>
+                    <p>
+                        Uploaded media used for analysis is retained on the application's
+                        server filesystem in the <code>/uploads</code> directory after
+                        processing. It is not automatically deleted after analysis.
+                    </p>
+                    <p>
+                        Do not upload highly sensitive, confidential, or private material
+                        unless you understand and accept the storage arrangement.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>6. AI Analysis Disclaimer</h2>
+                    <p>
+                        Devil.ai uses machine learning models and automated techniques
+                        to analyze digital media. These systems can produce inaccurate,
+                        incomplete, or misleading results.
+                    </p>
+                    <ul>
+                        <li>An analysis result is an automated prediction, not a verified fact.</li>
+                        <li>A confidence score is not a guarantee of correctness.</li>
+                        <li>Real media may be incorrectly classified as manipulated.</li>
+                        <li>Manipulated media may be incorrectly classified as authentic.</li>
+                        <li>Results may vary depending on media quality, format, and model limitations.</li>
+                    </ul>
+                    <p>
+                        You must not treat Devil.ai as a substitute for professional
+                        forensic investigation, legal advice, or independent verification.
+                        Do not use an automated result as the sole basis for legal,
+                        employment, financial, or other significant decisions.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>7. Encryption, Decryption, and Vault Features</h2>
+                    <p>
+                        Devil.ai may provide encryption, decryption, and vault-related
+                        functionality. Users are responsible for understanding how these
+                        features work before relying on them.
+                    </p>
+                    <ul>
+                        <li>Keep any encryption passwords or keys under your control.</li>
+                        <li>Do not share sensitive credentials with unauthorized individuals.</li>
+                        <li>Verify that a file can be decrypted before relying on a backup or copy.</li>
+                        <li>Maintain independent backups of important files.</li>
+                    </ul>
+                    <p>
+                        Do not assume that every file stored by the application is encrypted
+                        at rest. The actual storage and encryption behavior depends on the
+                        implemented feature.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>8. Intellectual Property</h2>
+                    <p>
+                        The Devil.ai platform, including its design, branding, software,
+                        interface, and original materials, is owned by or licensed to
+                        [YOUR NAME / COMPANY], unless otherwise stated.
+                    </p>
+                    <p>
+                        You retain your rights to content you upload. You grant the
+                        service operator permission to process that content only as
+                        necessary to provide and operate the features you use.
+                    </p>
+                    <p>
+                        Nothing in these terms transfers ownership of your uploaded
+                        content to the service operator.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>9. Service Availability and Changes</h2>
+                    <p>
+                        We may modify, improve, suspend, or discontinue features of
+                        Devil.ai as the platform develops.
+                    </p>
+                    <p>
+                        We do not guarantee uninterrupted availability, error-free
+                        operation, or permanent availability of stored files.
+                        Maintenance, technical failures, or infrastructure problems
+                        may affect access to the service.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>10. Disclaimer of Warranties</h2>
+                    <p>
+                        To the extent permitted by applicable law, Devil.ai is provided
+                        on an "as is" and "as available" basis. We do not guarantee that
+                        the service will always be accurate, secure, uninterrupted, or
+                        suitable for every purpose.
+                    </p>
+                    <p>
+                        Nothing in these terms excludes any consumer or other legal
+                        rights that cannot lawfully be excluded.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>11. Limitation of Liability</h2>
+                    <p>
+                        To the extent permitted by applicable law, the service operator
+                        will not be responsible for indirect or consequential losses
+                        arising from the use of Devil.ai, including losses resulting
+                        from inaccurate AI predictions, service interruptions, or
+                        unauthorized access.
+                    </p>
+                    <p>
+                        This section does not exclude liability that cannot legally
+                        be excluded or limited.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>12. Suspension and Termination</h2>
+                    <p>
+                        Access to Devil.ai may be suspended or terminated where reasonably
+                        necessary, including when a user violates these terms, misuses
+                        the platform, or creates a security or legal risk.
+                    </p>
+                    <p>
+                        If your access is terminated, your ability to use the platform
+                        may be restricted. The handling of retained files and account
+                        information will remain subject to the applicable Privacy Policy
+                        and legal requirements.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>13. Changes to These Terms</h2>
+                    <p>
+                        These Terms & Conditions may be updated when the service,
+                        features, or applicable requirements change. The updated version
+                        will be published on this page with a revised effective date.
+                    </p>
+                    <p>
+                        Continued use after an update takes effect will be subject to
+                        the updated terms, to the extent permitted by applicable law.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>14. Governing Law and Disputes</h2>
+                    <p>
+                        These terms are subject to the laws of [INSERT APPLICABLE
+                        JURISDICTION]. Any disputes will be handled by the courts or
+                        dispute-resolution process having jurisdiction under applicable law.
+                    </p>
+                    <p>
+                        Replace this placeholder after confirming the service operator's
+                        legal identity and appropriate jurisdiction.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>15. Contact Information</h2>
+                    <p>
+                        For questions about these Terms & Conditions, contact:
+                    </p>
+                    <ul>
+                        <li>Service: Devil.ai</li>
+                        <li>Operator: [Devil.ai]</li>
+                        <li>Email: [YOUR SUPPORT EMAIL]</li>
+                    </ul>
+                </section>
+
+                <p className="border-t border-[#e2eaf7] pt-5 text-sm">
+                    Last updated: December 17, 2026
+                </p>
+            </div>
         </LegalLayout>
     );
 }
+
 
 export function Privacy() {
     return (
         <LegalLayout
             title="Privacy Policy"
-            description="How Devil.ai handles personal information and uploaded content."
+            description="Learn how Devil.ai collects, processes, stores, and protects your information."
         >
-            <h2 className="mb-3 font-bold text-[#102b59]">Draft — legal review required</h2>
-            <p>
-                This is a placeholder. Document the information actually collected,
-                media processing, storage and retention, third-party providers,
-                analytics, cookies, security measures, deletion rights, and privacy
-                contact information.
-            </p>
-            <p className="mt-4">
-                Do not claim files are never stored or shared unless the actual
-                implementation and service providers have been verified.
-            </p>
+            <div className="space-y-8 text-[#526581] leading-7">
+                <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+                    <p className="font-semibold text-[#102b59]">
+                        Important Privacy Notice
+                    </p>
+                    <p className="mt-1 text-sm">
+                        Uploaded media files are retained on the Devil.ai application
+                        server in the <code>/uploads</code> directory. Files are not
+                        automatically deleted after analysis. Please read the storage
+                        and retention sections before uploading media.
+                    </p>
+                </div>
+
+                <section>
+                    <h2>1. Introduction</h2>
+                    <p>
+                        This Privacy Policy explains how Devil.ai ("we", "our", or
+                        "the platform") handles information when you visit or use
+                        our services.
+                    </p>
+                    <p>
+                        We aim to explain what information is collected, why it is
+                        processed, how it is stored, and what choices may be available
+                        to you.
+                    </p>
+                    <p>
+                        Devil.ai is operated by [YOUR NAME / COMPANY / LEGAL ENTITY].
+                    </p>
+                </section>
+
+                <section>
+                    <h2>2. Information We May Collect</h2>
+                    <p>
+                        Depending on the features you use and the application's
+                        implementation, the following categories of information
+                        may be processed:
+                    </p>
+
+                    <h3>Account Information</h3>
+                    <ul>
+                        <li>Name or username.</li>
+                        <li>Email address.</li>
+                        <li>Authentication and account-related information.</li>
+                    </ul>
+
+                    <h3>Uploaded Media</h3>
+                    <ul>
+                        <li>Images and videos uploaded for analysis.</li>
+                        <li>Media files submitted to supported processing features.</li>
+                        <li>File names, formats, sizes, and related metadata where collected.</li>
+                    </ul>
+
+                    <h3>Analysis Information</h3>
+                    <ul>
+                        <li>AI-generated analysis results.</li>
+                        <li>Classification labels and confidence scores.</li>
+                        <li>Analysis timestamps and associated records.</li>
+                    </ul>
+
+                    <h3>Technical Information</h3>
+                    <p>
+                        Technical logs, browser information, IP addresses, and error
+                        information may be collected if enabled by the application,
+                        hosting provider, or infrastructure services.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>3. How We Use Information</h2>
+                    <p>Information may be used to:</p>
+                    <ul>
+                        <li>Create and manage user accounts.</li>
+                        <li>Authenticate users and maintain sessions.</li>
+                        <li>Process uploaded images and videos.</li>
+                        <li>Generate AI-powered media analysis results.</li>
+                        <li>Display analysis history and related records.</li>
+                        <li>Provide encryption, decryption, and vault functionality.</li>
+                        <li>Maintain, troubleshoot, and improve the platform.</li>
+                        <li>Detect misuse and investigate security incidents.</li>
+                        <li>Respond to user support requests and legal obligations.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>4. Uploaded Media Storage</h2>
+                    <p>
+                        When you upload media for analysis, the application receives
+                        and processes the file through its backend services.
+                    </p>
+                    <p>
+                        Currently, uploaded media files are stored on the application's
+                        server filesystem in a directory named <code>/uploads</code>.
+                    </p>
+                    <p>
+                        <strong>
+                            Uploaded media is retained on the server after analysis.
+                            It is not automatically deleted when processing finishes.
+                        </strong>
+                    </p>
+                    <p>
+                        The platform currently does not provide an automatic deletion
+                        period for these uploaded files. They may remain stored until
+                        they are manually removed by an authorized operator or through
+                        a future storage-management feature.
+                    </p>
+                    <p>
+                        Users should avoid uploading confidential, highly sensitive,
+                        or private media unless they understand and accept this
+                        storage arrangement.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>5. Analysis Processing</h2>
+                    <p>
+                        Uploaded media may be processed by the Devil.ai backend and
+                        its connected AI analysis service to generate detection results.
+                    </p>
+                    <p>
+                        The processing may involve examining visual content and
+                        generating automated predictions, labels, and confidence scores.
+                    </p>
+                    <p>
+                        AI analysis results may also be stored as part of your
+                        analysis history, depending on the application's features.
+                    </p>
+                    <p>
+                        AI-generated results are not guaranteed to be accurate and
+                        should not be treated as definitive proof of authenticity
+                        or manipulation.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>6. Data Retention</h2>
+                    <p>
+                        We retain information for as long as necessary for the purposes
+                        described in this policy, subject to applicable legal requirements
+                        and the actual storage practices of the platform.
+                    </p>
+                    <ul>
+                        <li>
+                            <strong>Uploaded media:</strong> Retained in the server's
+                            <code>/uploads</code> directory after analysis. There is
+                            currently no automatic deletion period.
+                        </li>
+                        <li>
+                            <strong>Account information:</strong> Retained as needed
+                            to operate and manage user accounts.
+                        </li>
+                        <li>
+                            <strong>Analysis records:</strong> Retained according to
+                            the application's database and account-management behavior.
+                        </li>
+                        <li>
+                            <strong>Technical logs:</strong> Retention depends on the
+                            application's and infrastructure providers' configurations.
+                        </li>
+                    </ul>
+                    <p>
+                        Retention periods may change as the platform develops.
+                        Any applicable legal requirements will take priority.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>7. Data Sharing and Third-Party Services</h2>
+                    <p>
+                        Devil.ai may rely on infrastructure or service providers
+                        to operate its features. Depending on the actual deployment,
+                        these may include:
+                    </p>
+                    <ul>
+                        <li>Server or hosting providers.</li>
+                        <li>Database hosting providers.</li>
+                        <li>AI or machine learning processing services.</li>
+                        <li>Security, monitoring, or infrastructure providers.</li>
+                    </ul>
+                    <p>
+                        Such providers may process information when necessary to
+                        deliver their services. Their identities, locations, and
+                        applicable privacy policies should be disclosed here once
+                        the production providers have been confirmed.
+                    </p>
+                    <p>
+                        We do not sell personal information as a business practice.
+                        Information may be disclosed where required by law or
+                        necessary to address security incidents, protect rights,
+                        or operate the service.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>8. Data Security</h2>
+                    <p>
+                        We take reasonable measures intended to protect information
+                        handled by Devil.ai. However, no internet-based service or
+                        storage system can be guaranteed to be completely secure.
+                    </p>
+                    <p>
+                        Actual safeguards depend on the production configuration,
+                        including server access controls, authentication, network
+                        security, backups, and file permissions.
+                    </p>
+                    <p>
+                        Users should protect their account credentials and avoid
+                        uploading sensitive material unnecessarily.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>9. Cookies and Session Information</h2>
+                    <p>
+                        Devil.ai may use cookies, tokens, or similar technologies
+                        to support authentication, maintain sessions, and provide
+                        core application functionality.
+                    </p>
+                    <p>
+                        The exact technologies used depend on the application's
+                        implementation. Any analytics or optional tracking tools
+                        should be disclosed here if they are introduced.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>10. Your Privacy Choices and Requests</h2>
+                    <p>
+                        Subject to applicable law, you may have rights to request
+                        access to, correction of, or deletion of certain personal
+                        information.
+                    </p>
+                    <p>
+                        You can contact the service operator to ask about information
+                        associated with your account or to request assistance with
+                        your personal information.
+                    </p>
+                    <p>
+                        Please note that Devil.ai currently does not automatically
+                        delete uploaded media after analysis and does not currently
+                        offer an automatic uploaded-file deletion period.
+                        A deletion request may require manual review and handling
+                        by the service operator.
+                    </p>
+                    <p>
+                        Requests may be subject to identity verification, applicable
+                        legal requirements, and legitimate retention obligations.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>11. Children's Privacy</h2>
+                    <p>
+                        Devil.ai is not intended to be used by children in violation
+                        of applicable age and consent requirements. We do not knowingly
+                        seek to collect personal information from children where doing
+                        so would violate applicable law.
+                    </p>
+                    <p>
+                        If you believe that a child has provided personal information
+                        improperly, contact the service operator.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>12. Changes to This Privacy Policy</h2>
+                    <p>
+                        This Privacy Policy may be updated when our features, data
+                        handling practices, infrastructure, or legal requirements change.
+                    </p>
+                    <p>
+                        The latest version will be published on this page with an
+                        updated revision date.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>13. Contact Us</h2>
+                    <p>
+                        For privacy-related questions, data requests, or concerns,
+                        contact:
+                    </p>
+                    <ul>
+                        <li>Service: Devil.ai</li>
+                        <li>Operator: [Devil.ai]</li>
+                        <li>Email: [YOUR SUPPORT EMAIL]</li>
+                    </ul>
+                </section>
+
+                <p className="border-t border-[#e2eaf7] pt-5 text-sm">
+                    Last updated: December 17, 2026
+                </p>
+            </div>
         </LegalLayout>
     );
 }
+
 
 
 export function DocsHome() {

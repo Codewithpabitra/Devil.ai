@@ -91,7 +91,7 @@ const Encrypt = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 items-start">
 
             {/* Encryption form */}
-            <div className="rounded-2xl border border-[#e2eaf7] bg-white p-5 sm:p-7 shadow-sm shadow-blue-950/[0.02]">
+            <div className="rounded-2xl border border-[#e2eaf7] bg-white p-5 sm:p-7 shadow-sm shadow-blue-950/2">
 
               <div className="mb-7 flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#edf3ff] text-[#3978dc]">

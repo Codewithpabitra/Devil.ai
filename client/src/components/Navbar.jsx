@@ -15,7 +15,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Archive,
-  ShieldCheck,
   X,
 } from "lucide-react";
 

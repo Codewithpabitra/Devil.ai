@@ -16,6 +16,9 @@ import {
   ChevronRight,
   Archive,
   X,
+  BookOpen,
+  FileText,
+  ShieldCheck,
 } from "lucide-react";
 
 const Navbar = () => {
@@ -38,6 +41,12 @@ const Navbar = () => {
     { name: "Encrypt", path: "/encrypt", icon: Lock },
     { name: "Decrypt", path: "/decrypt", icon: Unlock },
     { name: "Vault", path: "/vault", icon: Archive },
+  ];
+
+  const resourceLinks = [
+    { name: "Documentation", path: "/docs", icon: BookOpen },
+    { name: "Terms & Conditions", path: "/terms", icon: FileText },
+    { name: "Privacy Policy", path: "/privacy", icon: ShieldCheck },
   ];
 
   const sidebarVariants = {
@@ -186,8 +195,8 @@ const Navbar = () => {
                     size={19}
                     strokeWidth={isActive ? 2.3 : 1.9}
                     className={`shrink-0 transition-colors ${isActive
-                        ? "text-[#3978dc]"
-                        : "text-slate-400 group-hover:text-[#3978dc]"
+                      ? "text-[#3978dc]"
+                      : "text-slate-400 group-hover:text-[#3978dc]"
                       }`}
                   />
 
@@ -199,6 +208,57 @@ const Navbar = () => {
             );
           })}
         </motion.nav>
+
+        {/* Resources */}
+        <div className="mt-6">
+          {!collapsed && (
+            <p className="px-3 mb-3 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-400">
+              Resources
+            </p>
+          )}
+
+          <motion.nav className="flex flex-col gap-1.5">
+            {resourceLinks.map((link) => {
+              const isActive =
+                location.pathname === link.path ||
+                (link.path === "/docs" && location.pathname.startsWith("/docs/"));
+
+              const Icon = link.icon;
+
+              return (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setMobileOpen(false)}
+                  title={collapsed ? link.name : ""}
+                  className={`relative group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer
+            ${isActive
+                      ? "bg-[#edf3ff] text-[#245db5]"
+                      : "text-slate-500 hover:bg-[#f5f8fd] hover:text-[#102b59]"
+                    }
+            ${collapsed ? "md:justify-center" : ""}`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-resource"
+                      className="absolute left-0 top-2 bottom-2 w-0.75 rounded-r-full bg-[#3978dc]"
+                    />
+                  )}
+
+                  <Icon
+                    size={19}
+                    className={`shrink-0 ${isActive
+                        ? "text-[#3978dc]"
+                        : "text-slate-400 group-hover:text-[#3978dc]"
+                      }`}
+                  />
+
+                  {!collapsed && <span>{link.name}</span>}
+                </Link>
+              );
+            })}
+          </motion.nav>
+        </div>
 
         {/* Bottom profile section */}
         <div className="border-t border-[#e5ebf5] pt-4 mt-5">

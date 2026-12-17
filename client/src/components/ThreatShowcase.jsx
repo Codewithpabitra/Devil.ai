@@ -83,24 +83,24 @@ function MacWindow({ children }) {
       <div className="bg-white rounded-lg">
         <div className="h-9 sm:h-12 px-3 sm:px-5 flex items-center justify-between bg-[#f7f9fd] border-b border-[#e5ebf5] rounded-lg">
 
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-500" />
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-yellow-400" />
-          <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-green-500" />
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-red-500" />
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-yellow-400" />
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-green-500" />
+          </div>
+
+          <span className="text-[9px] sm:text-[11px] text-slate-400 font-mono">
+            devil.ai / workspace
+          </span>
+
+          <div className="flex items-center gap-1 sm:gap-1.5 text-[#3f3f41] font-semibold">
+            <ShieldCheck size={12} />
+            <span className="text-[9px] sm:text-[10px]">Protected</span>
+          </div>
+
         </div>
 
-        <span className="text-[9px] sm:text-[11px] text-slate-400 font-mono">
-          devil.ai / workspace
-        </span>
-
-        <div className="flex items-center gap-1 sm:gap-1.5 text-[#3f3f41] font-semibold">
-          <ShieldCheck size={12} />
-          <span className="text-[9px] sm:text-[10px]">Protected</span>
-        </div>
-
-      </div>
-
-      {children}
+        {children}
       </div>
     </div>
   );
@@ -134,13 +134,12 @@ function ProgressSteps({ steps, progress }) {
             )}
 
             <span
-              className={`text-[11px] sm:text-sm ${
-                completed
-                  ? "text-slate-400 line-through"
-                  : current
+              className={`text-[11px] sm:text-sm ${completed
+                ? "text-slate-400 line-through"
+                : current
                   ? "text-[#143e9c] font-semibold"
                   : "text-slate-400"
-              }`}
+                }`}
             >
               {step}
             </span>
@@ -468,11 +467,10 @@ function EncryptionView({
             <button
               key={item.id}
               onClick={() => setMode(item.id)}
-              className={`relative px-5 py-2 rounded-md text-xs font-medium transition-colors duration-300 ${
-                mode === item.id
-                  ? "text-white"
-                  : "text-slate-500 hover:text-[#143e9c]"
-              }`}
+              className={`relative px-5 py-2 rounded-md text-xs font-medium transition-colors duration-300 ${mode === item.id
+                ? "text-white"
+                : "text-slate-500 hover:text-[#143e9c]"
+                }`}
             >
               {mode === item.id && (
                 <motion.span
@@ -610,11 +608,11 @@ function EncryptionView({
               encrypting
                 ? workflowSteps.encryption
                 : [
-                    "Select encrypted file",
-                    "Initialize decryption",
-                    "Process encrypted data",
-                    "Prepare original output",
-                  ]
+                  "Select encrypted file",
+                  "Initialize decryption",
+                  "Process encrypted data",
+                  "Prepare original output",
+                ]
             }
             progress={progress}
           />
@@ -634,29 +632,33 @@ export default function ThreatShowcase() {
   const [file, setFile] = useState(null);
   const [mode, setMode] = useState("encrypt");
 
-  // Automatic workflow animation
-
+  // Automatically cycle through showcase categories
   useEffect(() => {
-
-    setProgress(0);
-
     const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 4) {
-          clearInterval(interval);
-          return 4;
-        }
+      setActive((current) => (current + 1) % categories.length);
+    }, 8000);
 
-        return prev + 1;
-      });
+    return () => clearInterval(interval);
+  }, [active]);
+
+  // Automatic workflow animation
+  useEffect(() => {
+    setProgress(0);
+    let currentStep = 0;
+    const interval = setInterval(() => {
+      currentStep += 1;
+      setProgress(Math.min(currentStep, 4));
+
+      if (currentStep >= 4) {
+        clearInterval(interval);
+      }
     }, 1600);
 
     return () => clearInterval(interval);
-
   }, [active, mode]);
 
-  // Reset file on category change
 
+  // Reset file on category change
   useEffect(() => {
     setFile(null);
   }, [active]);
@@ -713,7 +715,7 @@ export default function ThreatShowcase() {
       id="features"
       className="relative bg-white px-5 py-10 overflow-hidden"
     >
-     <div className="relative max-w-6xl mx-auto">
+      <div className="relative max-w-6xl mx-auto">
 
         {/* Heading */}
 
@@ -745,11 +747,10 @@ export default function ThreatShowcase() {
               <button
                 key={item.id}
                 onClick={() => setActive(index)}
-                className={`relative px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer duration-300 ${
-                  active === index
-                    ? "text-white"
-                    : "text-slate-500 hover:text-slate-600"
-                }`}
+                className={`relative px-3 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer duration-300 ${active === index
+                  ? "text-white"
+                  : "text-slate-500 hover:text-slate-600"
+                  }`}
               >
 
                 {active === index && (
